@@ -225,7 +225,7 @@ html::-webkit-scrollbar-thumb:hover{background:#1a5496}
 <!-- 01 INTENT -->
 <section id="intent" class="page">
   <div class="sec-header"><h2>Architecture Intent</h2><button class="print-btn" data-print-section="intent"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 6 2 18 2 18 9'/><path d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><rect x='6' y='14' width='12' height='8'/></svg> Print / Export PDF</button></div>
-  <div class="banner"><strong>Version 5d:</strong> places AI Design Factors immediately after Architecture Intent so the architectural considerations are established before downstream design and architecture outputs. The factors remain organized into Model & Data, Agent Runtime, Identity & Trust, Security & Operations, and Governance & Assurance.</div>
+  <div class="banner"><strong>Version 5e:</strong> corrects the MAESTRO threat-modeling representation and distinguishes the canonical CSA seven-layer reference architecture from this workspace’s author-defined production blueprint. AI Design Factors remain immediately after Architecture Intent.</div>
   <div class="banner">Purpose: design an AI system by first defining the operating model, risk boundary, data posture, agent authority, and design trade-offs before selecting cloud services or model providers.</div>
   <div class="cards">
     <div class="smallcard"><h4>Model-Aware Architecture</h4><p>The model is a capability inside a distributed system, not the whole system. Design identity, data flow, retrieval, orchestration, observability, and fallback around it.</p></div>
@@ -611,7 +611,7 @@ html::-webkit-scrollbar-thumb:hover{background:#1a5496}
   <div class="sec-header"><h2>Agentic Security &amp; Governance</h2><button class="print-btn" data-print-section="agenticsec">Print / Export PDF</button></div>
   <div class="banner">Purpose: apply a conditional agentic-security operating model when an AI workload uses tools, persistent memory, delegated authority, autonomous actions, external agents, or state-changing execution.</div>
   <div class="banner"><strong>MCP provenance:</strong> Model Context Protocol (MCP) was created and open-sourced by Anthropic in November 2024 and donated in December 2025 to the Linux Foundation's Agentic AI Foundation (AAIF) for vendor-neutral stewardship.</div>
-  <div class="arch-figure"><img alt="Unified Agentic Security and Governance Architecture" src="assets/agentic-security-governance-architecture.png"/><div class="arch-caption"><strong>Architecture status:</strong> author-created integration. AARM supplies normative runtime requirements; ATF supplies trust, governance, and autonomy concepts; MAESTRO supplies cross-layer threat modeling; CoSAI supplies selected secure-design guidance; CSA supplies enterprise assurance and control integration.</div></div>
+  <div class="arch-figure"><img alt="Unified Agentic Security and Governance Architecture with CSA MAESTRO layers L1–L5 and L7 and vertical cross-cutting L6 Security and Compliance" src="assets/agentic-security-governance-architecture.png"/><div class="arch-caption"><strong>Architecture status:</strong> author-created integration. AARM supplies normative runtime requirements; ATF supplies trust, governance, and autonomy concepts; MAESTRO supplies layer-specific and cross-layer threat modeling; L6 Security and Compliance spans all six other MAESTRO layers; CoSAI supplies selected secure-design guidance; CSA supplies enterprise assurance and control integration.</div></div>
 
   <h3>How the Architecture Fits Together</h3>
   <div class="framework-grid">
@@ -753,17 +753,19 @@ html::-webkit-scrollbar-thumb:hover{background:#1a5496}
   </tbody></table></div>
 
   <h3>MAESTRO Seven-Layer Threat Coverage</h3>
+  <div class="banner"><strong>Canonical CSA reference:</strong> MAESTRO (Multi-Agent Environment, Security, Threat, Risk, and Outcome), published February 6, 2025. Layer 6, Security and Compliance, is a vertical, cross-cutting layer spanning L1–L5 and L7; the layer numbers do not describe a sequential request path. Representative components, threats and control connections below are illustrative author mappings, not official CSA control mappings. See the <a href="https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro" target="_blank" rel="noopener noreferrer">original CSA framework</a> and its <a href="https://labs.cloudsecurityalliance.org/maestro/" target="_blank" rel="noopener noreferrer">resource center</a>.</div>
   <div class="tablewrap"><table><thead><tr><th>Layer</th><th>Primary Components</th><th>Representative Threats</th><th>Control Connections</th></tr></thead><tbody>
-    <tr><td>1. Foundation Models</td><td>LLMs and other reasoning models</td><td>Adversarial examples, model stealing, backdoors, membership inference, training poisoning, model-level DoS.</td><td>CoSAI artifact integrity; ATF Behavior; evaluation/red-team controls.</td></tr>
-    <tr><td>2. Data Operations</td><td>Databases, vector stores, RAG, memory</td><td>Data poisoning, exfiltration, tampering, compromised RAG pipelines, data-service DoS.</td><td>ATF Data Governance; retrieval authorization; memory-write policy.</td></tr>
-    <tr><td>3. Agent Frameworks</td><td>Orchestration libraries, planners, tool frameworks</td><td>Compromised components, backdoors, input-validation attacks, dependency compromise, framework evasion.</td><td>CoSAI supply chain; tool admission; secure SDLC.</td></tr>
-    <tr><td>4. Deployment &amp; Infrastructure</td><td>Cloud, containers, Kubernetes, IaC</td><td>Compromised images, orchestration attacks, IaC tampering, resource hijacking, lateral movement.</td><td>ATF Segmentation; CSA CCM; sandbox and workload identity.</td></tr>
-    <tr><td>5. Evaluation &amp; Observability</td><td>Testing, telemetry, monitoring</td><td>Metric manipulation, compromised monitoring, evasion, telemetry leakage, poisoned observability data.</td><td>AARM R8; immutable logs; independent evaluation.</td></tr>
-    <tr><td>6. Security &amp; Compliance</td><td>Security agents and compliance controls</td><td>Security-agent poisoning/evasion, compromised security agents, regulatory non-compliance, lack of explainability.</td><td>CSA assurance; ATF Incident Response; separation of duties.</td></tr>
-    <tr><td>7. Agent Ecosystem</td><td>Users, external agents, tools, APIs, marketplaces</td><td>Agent impersonation, identity attacks, tool misuse, goal manipulation, malicious discovery/registries, integration risk.</td><td>Agentic IAM; AARM enforcement; trust-domain isolation.</td></tr>
+    <tr><td>1. Foundation Models</td><td>LLMs and other core AI models</td><td>Adversarial examples, model stealing, backdoors, membership inference, training poisoning, model reprogramming, model-level DoS.</td><td>CoSAI artifact integrity; ATF Behavior; evaluation/red-team controls.</td></tr>
+    <tr><td>2. Data Operations</td><td>Databases, vector stores, RAG, memory</td><td>Data poisoning, exfiltration, tampering, compromised RAG pipelines, data-service DoS, persistent memory poisoning and retrieval-source integrity compromise (illustrative).</td><td>ATF Data Governance; retrieval authorization; memory-write policy.</td></tr>
+    <tr><td>3. Agent Frameworks</td><td>Orchestration libraries, planners, tool frameworks</td><td>Compromised components, backdoors, input-validation attacks, dependency compromise, framework evasion, framework API DoS.</td><td>CoSAI supply chain; tool admission; secure SDLC.</td></tr>
+    <tr><td>4. Deployment and Infrastructure</td><td>Cloud, containers, Kubernetes, IaC</td><td>Compromised images, orchestration attacks, IaC tampering, resource hijacking, lateral movement, infrastructure DoS.</td><td>ATF Segmentation; CSA CCM; sandbox and workload identity.</td></tr>
+    <tr><td>5. Evaluation and Observability</td><td>Testing, telemetry, monitoring</td><td>Metric manipulation, compromised monitoring, evasion, telemetry leakage, poisoned observability data, evaluation infrastructure DoS.</td><td>AARM R8; immutable logs; independent evaluation.</td></tr>
+    <tr><td>6. Security and Compliance (Vertical; spans all other layers)</td><td>Security agents and cross-cutting security and compliance controls</td><td>Security-agent poisoning/evasion, compromised security agents, regulatory non-compliance, bias, lack of explainability, security-agent model extraction.</td><td>CSA assurance; ATF Incident Response; separation of duties.</td></tr>
+    <tr><td>7. Agent Ecosystem</td><td>Users, external agents, tools, APIs, marketplaces</td><td>Agent impersonation, identity attacks, tool misuse, goal manipulation, malicious discovery/registries, integration risk, repudiation, misleading capability descriptions.</td><td>Agentic IAM; AARM enforcement; trust-domain isolation.</td></tr>
   </tbody></table></div>
 
   <h3>Threat-to-Control-to-Evidence Traceability</h3>
+  <div class="banner">Illustrative author-derived mappings across MAESTRO, ATF, AARM, CoSAI and CSA; not official cross-framework control equivalences.</div>
   <div class="tablewrap"><table><thead><tr><th>MAESTRO Threat</th><th>ATF Boundary</th><th>AARM Enforcement</th><th>CoSAI / CSA Control</th><th>Evidence</th></tr></thead><tbody>
     <tr><td>Goal manipulation / intent drift</td><td>Behavior and autonomy boundary</td><td>R2, R3, R4, R7</td><td>Secure-by-design planning controls</td><td>Intent record, semantic-distance signal, decision receipt</td></tr>
     <tr><td>Tool misuse / excessive privilege</td><td>Identity and Segmentation</td><td>R1, R4, R9</td><td>Agentic IAM, tool admission, AICM/CCM controls</td><td>Credential scope, tool policy, authorization receipt</td></tr>
@@ -777,7 +779,7 @@ html::-webkit-scrollbar-thumb:hover{background:#1a5496}
 
 <section id="production" class="page" style="display:none">
   <div class="sec-header"><h2>Secure Production Blueprint</h2><button class="print-btn" data-print-section="production"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 6 2 18 2 18 9'/><path d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><rect x='6' y='14' width='12' height='8'/></svg> Print / Export PDF</button></div>
-  <div class="banner">Production AI design should be layered: operations and scale, data and retrieval integrity, guarded inference, and constrained agentic execution. The design should map threats, controls, and operational runbooks before implementation choices are finalized.</div>
+  <div class="banner">This five-layer Secure Production Blueprint is an author-defined architecture, not the CSA MAESTRO layer taxonomy. Production AI design should be layered: operations and scale, data and retrieval integrity, guarded inference, constrained agentic execution, and continuous assurance. The design should map threats, controls, and operational runbooks before implementation choices are finalized.</div>
   <div class="cards">
     <div class="smallcard"><h4>Layer 1: Operations, Resilience, and Scale</h4><ul><li>Capacity planning, quotas, request scheduling, autoscaling, cost controls, high availability, and degraded modes.</li><li>Design triggers: high concurrent requests, strict latency targets, provider rate limits, GPU scarcity, or business-critical workflows.</li></ul></div>
     <div class="smallcard"><h4>Layer 2: Data Integrity and Vector Isolation</h4><ul><li>Input validation, source provenance, chunking governance, embedding drift control, vector-store authorization, and tenant isolation.</li><li>Design triggers: enterprise RAG, regulated records, frequent knowledge updates, or per-user document authorization.</li></ul></div>
@@ -2502,7 +2504,7 @@ generateDesign();
 })();
 </script>
 
-<footer class="version-footer" aria-label="Application version">Version 5d</footer>
+<footer class="version-footer" aria-label="Application version">Version 5e</footer>
 
 </body>
 </html>
