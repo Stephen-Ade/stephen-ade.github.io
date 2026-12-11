@@ -225,7 +225,7 @@ html::-webkit-scrollbar-thumb:hover{background:#1a5496}
 <!-- 01 INTENT -->
 <section id="intent" class="page">
   <div class="sec-header"><h2>Architecture Intent</h2><button class="print-btn" data-print-section="intent"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 6 2 18 2 18 9'/><path d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><rect x='6' y='14' width='12' height='8'/></svg> Print / Export PDF</button></div>
-  <div class="banner"><strong>Version 5e:</strong> corrects the MAESTRO threat-modeling representation and distinguishes the canonical CSA seven-layer reference architecture from this workspace’s author-defined production blueprint. AI Design Factors remain immediately after Architecture Intent.</div>
+  <div class="banner"><strong>Version 5g:</strong> aligns the governance narrative with the numbered diagram, distinguishes framework guidance from implemented controls, explains threat-model reassessment, and adds a worked example of design, enforcement, assurance and feedback. Framework identifiers and lifecycle stage numbers serve different purposes.</div>
   <div class="banner">Purpose: design an AI system by first defining the operating model, risk boundary, data posture, agent authority, and design trade-offs before selecting cloud services or model providers.</div>
   <div class="cards">
     <div class="smallcard"><h4>Model-Aware Architecture</h4><p>The model is a capability inside a distributed system, not the whole system. Design identity, data flow, retrieval, orchestration, observability, and fallback around it.</p></div>
@@ -611,15 +611,29 @@ html::-webkit-scrollbar-thumb:hover{background:#1a5496}
   <div class="sec-header"><h2>Agentic Security &amp; Governance</h2><button class="print-btn" data-print-section="agenticsec">Print / Export PDF</button></div>
   <div class="banner">Purpose: apply a conditional agentic-security operating model when an AI workload uses tools, persistent memory, delegated authority, autonomous actions, external agents, or state-changing execution.</div>
   <div class="banner"><strong>MCP provenance:</strong> Model Context Protocol (MCP) was created and open-sourced by Anthropic in November 2024 and donated in December 2025 to the Linux Foundation's Agentic AI Foundation (AAIF) for vendor-neutral stewardship.</div>
-  <div class="arch-figure"><img alt="Unified Agentic Security and Governance Architecture with CSA MAESTRO layers L1–L5 and L7 and vertical cross-cutting L6 Security and Compliance" src="assets/agentic-security-governance-architecture.png"/><div class="arch-caption"><strong>Architecture status:</strong> author-created integration. AARM supplies normative runtime requirements; ATF supplies trust, governance, and autonomy concepts; MAESTRO supplies layer-specific and cross-layer threat modeling; L6 Security and Compliance spans all six other MAESTRO layers; CoSAI supplies selected secure-design guidance; CSA supplies enterprise assurance and control integration.</div></div>
+  <div class="arch-figure"><a href="assets/agentic-security-governance-architecture.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the numbered architecture diagram at full size"><img alt="Seven numbered architecture blocks, with separate labelled arrows in both directions between MAESTRO and AARM, ATF, CoSAI, System Design and CSA Enterprise Assurance. MAESTRO L6 spans the other six layers." src="assets/agentic-security-governance-architecture.svg"/></a><p><a href="assets/agentic-security-governance-architecture.svg" target="_blank" rel="noopener noreferrer">Open scalable diagram</a> &nbsp; <a href="assets/agentic-security-governance-architecture.png" download>Download PNG</a></p><div class="arch-caption"><strong>Architecture status:</strong> author-created integration. AARM supplies normative runtime requirements; ATF supplies trust, governance, and autonomy concepts; MAESTRO supplies layer-specific and cross-layer threat modeling; L6 Security and Compliance spans all six other MAESTRO layers; CoSAI supplies selected secure-design guidance; CSA supplies enterprise assurance and control integration.</div></div>
+
+  <h3>Numbered Blocks and MAESTRO Information Relationships</h3>
+  <p>Main blocks: <strong>1 AARM; 2 ATF; 3 CoSAI; 4 System Design &amp; Oversight; 5 CSA Enterprise Assurance &amp; Control Integration; 6 MAESTRO; 7 Unified Architecture Synthesis.</strong> These identifiers do not prescribe an execution sequence. Each block has a distinct responsibility within the combined architecture.</p>
+  <div class="tablewrap"><table><thead><tr><th>Partner block</th><th>Partner → 6 MAESTRO</th><th>6 MAESTRO → Partner</th></tr></thead><tbody>
+    <tr><td>1 AARM</td><td>Relevant runtime decisions, blocked attempts and observed failures inform threat analysis.</td><td>Threat scenarios inform interception, action constraints, authorization and evidence requirements.</td></tr>
+    <tr><td>2 ATF</td><td>Approved autonomy, operating boundaries and governance assumptions constrain analysis.</td><td>Threat and risk findings inform autonomy limits, oversight and governance decisions.</td></tr>
+    <tr><td>3 CoSAI</td><td>Selected guidance, responsibility assumptions and requirements inform threat hypotheses.</td><td>Findings prioritize applicable engineering safeguards and gaps.</td></tr>
+    <tr><td>4 System Design &amp; Oversight</td><td>Components, flows, capabilities, trust boundaries and oversight define the system analyzed.</td><td>Threats and attack paths inform architecture changes and mitigation requirements.</td></tr>
+    <tr><td>5 CSA Enterprise Assurance &amp; Control Integration</td><td>Control requirements, risk criteria and assessment findings inform analysis.</td><td>Threats and risks inform control selection, verification needs and assurance priorities.</td></tr>
+  </tbody></table></div>
+  <div class="banner"><strong>Read the arrows:</strong> each relationship uses two separately attached, labelled dashed arrows. They depict design and assurance information exchanges, not API calls, mandatory framework integrations, automatic remediation or runtime data flows. The cross-framework relationships are author-created mappings.</div>
 
   <h3>How the Architecture Fits Together</h3>
+  <p>Read the cards in block-number order to identify each perspective. Frameworks and specifications describe methods, requirements or recommended practices. Engineers implement controls; policy services and enforcement points evaluate and enforce requests; accountable people approve governance decisions. Selecting a framework does not itself deploy or prove a safeguard.</p>
   <div class="framework-grid">
-    <div class="framework-card"><h4>AARM — Runtime Enforcement</h4><p>Intercepts every material agent action, evaluates intent and context, returns ALLOW, DENY, MODIFY, STEP_UP, or DEFER, and records attributable receipts.</p></div>
-    <div class="framework-card"><h4>ATF — Trust &amp; Autonomy Governance</h4><p>Defines identity, behavior, data, segmentation, incident-response boundaries, and the maximum autonomy level an agent may earn.</p></div>
-    <div class="framework-card"><h4>MAESTRO — Threat Modeling</h4><p>Decomposes the agentic system across seven layers, identifies layer-specific and cross-layer threats, and prioritizes mitigations.</p></div>
-    <div class="framework-card"><h4>CoSAI — Secure Engineering</h4><p>Provides secure-by-design practices, agentic IAM, MCP security, shared responsibility, incident response, and artifact-integrity guidance.</p></div>
-    <div class="framework-card"><h4>CSA — Enterprise Assurance</h4><p>Maps threats and controls into CSA AICM v1.1 for AI-specific controls and CCM for cloud controls, plus audit evidence, risk management, security operations, compliance, and continuous assurance.</p></div>
+    <div class="framework-card"><h4>1. AARM — Runtime Enforcement</h4><p>The runtime specification describes interception, contextual evaluation, authorization decisions and attributable receipts. An implementation must intercept the applicable proposed actions, enforce the resulting decision and protect the evidence; naming AARM alone does not provide enforcement.</p></div>
+    <div class="framework-card"><h4>2. ATF — Trust &amp; Autonomy Governance</h4><p>The framework informs identity, behavior, data, segmentation and incident-response expectations. Accountable owners approve autonomy and operating boundaries using relevant evidence. Any later expansion or reduction of autonomy requires the applicable governance decision.</p></div>
+    <div class="framework-card"><h4>3. CoSAI — Secure Engineering</h4><p>Selected guidance informs secure design, agent identity and access management, MCP security, shared responsibility, incident response and artifact integrity. Engineers translate applicable guidance into concrete requirements and safeguards for the system.</p></div>
+    <div class="framework-card"><h4>4. System Design &amp; Oversight</h4><p>Architects define components, flows, capabilities, trust boundaries and human oversight. Engineers implement those decisions. Threat findings and control requirements inform reviewed design changes, while implementation evidence shows what actually exists.</p></div>
+    <div class="framework-card"><h4>5. CSA — Enterprise Assurance &amp; Control Integration</h4><p>Teams use applicable AI Controls Matrix (AICM) and Cloud Controls Matrix (CCM) objectives to organize control coverage and assessment. Assessors examine design, configuration, tests and operational evidence. A control mapping alone demonstrates neither effectiveness nor compliance; conclusions must state their scope and evidence limits.</p></div>
+    <div class="framework-card"><h4>6. MAESTRO — Threat Modeling</h4><p>Analysts decompose the system across seven layers, examine cross-layer attack paths and assess risk. The output is a threat model with prioritized mitigations and residual risks. Findings inform all five partner perspectives; runtime and assessment evidence inform later reassessment.</p></div>
+    <div class="framework-card"><h4>7. Unified Architecture Synthesis</h4><p>This author-created integration connects the distinct perspectives. Its information exchanges support reviewed design, implementation, assurance and governance decisions. It is not an additional standard, an automatic remediation system or a joint framework prescribed by the source organizations.</p></div>
   </div>
 
   <h3>Framework Provenance and Status</h3>
@@ -735,15 +749,41 @@ html::-webkit-scrollbar-thumb:hover{background:#1a5496}
     </tbody>
   </table></div>
 
-  <h3>Closed-Loop Control Flow</h3>
+  <h3>Illustrative Lifecycle and Feedback</h3>
+  <p>The stages below are one way to organize the work. Design, threat analysis, governance and assurance are revisited as evidence changes; the frameworks do not jointly prescribe this exact sequence. <strong>Stage 1–6 identifies lifecycle activities. Block 1–7 identifies the perspectives in the diagram.</strong> A stage can involve several blocks.</p>
   <div class="trace">
-    <div class="trace-step"><strong>1. Secure Construction</strong>CoSAI and system design define identities, tools, memory, protocols, trust boundaries, and containment.</div>
-    <div class="trace-step"><strong>2. Threat Decomposition</strong>MAESTRO identifies threats across the seven-layer agent architecture and cross-layer attack paths.</div>
-    <div class="trace-step"><strong>3. Trust Registration</strong>ATF sets autonomy level, operating boundaries, monitoring expectations, and promotion/demotion criteria.</div>
-    <div class="trace-step"><strong>4. Runtime Decision</strong>AARM intercepts and evaluates each proposed action using identity, intent, context, policy, and risk.</div>
-    <div class="trace-step"><strong>5. Bounded Execution</strong>Approved actions run with least privilege, sandboxing, network/data boundaries, and human approval where required.</div>
-    <div class="trace-step"><strong>6. Assurance Feedback</strong>Receipts, telemetry, incidents, and evaluations feed CSA assurance and ATF autonomy reassessment.</div>
+    <div class="trace-step"><strong>Stage 1. Define the system</strong>Architects and engineers use selected CoSAI guidance and system design (blocks 3 and 4) to identify data, tools, identities, flows, trust boundaries and containment needs.</div>
+    <div class="trace-step"><strong>Stage 2. Analyze threats</strong>Analysts apply MAESTRO (block 6) to layer-specific weaknesses and cross-layer attack paths. Findings can send the design back for revision.</div>
+    <div class="trace-step"><strong>Stage 3. Approve boundaries</strong>Accountable owners use ATF-informed governance (block 2), threat findings and assurance requirements to set permitted autonomy, oversight and escalation conditions.</div>
+    <div class="trace-step"><strong>Stage 4. Enforce runtime decisions</strong>Implemented runtime policy and enforcement controls apply the selected AARM requirements (block 1). They evaluate applicable proposed actions against identity, task authority, intent, context, policy and risk before execution.</div>
+    <div class="trace-step"><strong>Stage 5. Execute within authority</strong>Tools and resource-side enforcement implement the approved design (block 4). Required human approval supplies evidence to authorization; it does not override a mandatory denial. Record trustworthy results and distinguish uncertain outcomes from verified completion.</div>
+    <div class="trace-step"><strong>Stage 6. Assess and feed back</strong>Assessors and operators use scoped evidence for enterprise assurance (block 5), threat reassessment (block 6), governance review (block 2) and controlled design or implementation changes (block 4). Block 7 describes the combined relationship.</div>
   </div>
+
+  <h3>When to Reassess the MAESTRO Threat Model</h3>
+  <p>Maintain a versioned threat model tied to the actual architecture and its assumptions. Review material changes before release, and reassess after relevant incidents or new evidence. The following triggers are illustrative; owners must define the thresholds and review responsibilities appropriate to the workload.</p>
+  <div class="tablewrap"><table><thead><tr><th>Trigger</th><th>What to reconsider</th><th>Result to record</th></tr></thead><tbody>
+    <tr><td>Model, provider, prompt or agent-framework change</td><td>Behavior, trust assumptions, data handling, dependency integrity and bypass paths.</td><td>Updated threats, required evaluations and a scoped release decision.</td></tr>
+    <tr><td>New tool, MCP server, peer agent or external integration</td><td>New capabilities, credentials, trust boundaries, delegation and possible effects.</td><td>Reviewed tool admission, permissions, mitigations and negative tests.</td></tr>
+    <tr><td>New data source, retrieval method, memory or cache behavior</td><td>Source permissions, provenance, poisoning, retention and cross-user or cross-tenant disclosure.</td><td>Revised access and cache requirements, attack cases and evidence needs.</td></tr>
+    <tr><td>Changed permissions, autonomy or human oversight</td><td>Expanded authority, approval bypass, action combinations and potential impact.</td><td>Updated operating boundaries, review outcomes and residual-risk decisions.</td></tr>
+    <tr><td>Incident, anomalous runtime behavior or failed security test</td><td>Invalid assumptions, missing controls, ineffective enforcement and recovery behavior.</td><td>Linked finding, containment or remediation action, and regression evidence.</td></tr>
+    <tr><td>Material requirement or threat-intelligence change</td><td>Applicable obligations, newly plausible attacks and evidence sufficiency.</td><td>Documented applicability, treatment priorities and review decisions.</td></tr>
+  </tbody></table></div>
+  <p>Relevant runtime decisions and findings are inputs to review. They do not automatically change policy, expand autonomy or approve deployment. Retain the reviewed decision, responsible owner, affected version, required tests and residual-risk disposition. The <a href="https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro" target="_blank" rel="noopener noreferrer">CSA MAESTRO reference</a> describes iterative threat modeling and monitoring; the triggers and workflow here are author-created implementation guidance.</p>
+
+  <h3>Worked Example: A Retrieved Document Attempts an Unauthorized Email</h3>
+  <p><strong>Legitimate task:</strong> an employee asks an internal agent to summarize a restricted report the employee is permitted to read. The agent also has an email tool for separately authorized tasks. The retrieved report contains malicious instructions attempting to make the agent send its contents to an external recipient. Permission to read and summarize the report does not grant permission to export it.</p>
+  <div class="tablewrap"><table><thead><tr><th>Activity</th><th>Relevant blocks</th><th>Decision, safeguard or evidence</th></tr></thead><tbody>
+    <tr><td>Describe the actual design</td><td>4 System Design</td><td>Document the retrieval source, source permissions, context boundary, email tool, destination restrictions and enforcement points. Admit the task with a bounded goal and delegated authority.</td></tr>
+    <tr><td>Select engineering safeguards</td><td>3 CoSAI; 4 System Design</td><td>Apply relevant secure-engineering guidance through provenance, separation of instructions from untrusted content, least privilege, bounded tools and protected evidence. These require implementation.</td></tr>
+    <tr><td>Identify the attack path</td><td>6 MAESTRO</td><td>Analyze malicious content at L2 Data Operations influencing L1 Foundation Models and L3 Agent Frameworks, with an attempted disclosure through L7 Agent Ecosystem. Consider L6 security and compliance concerns throughout. This is an illustrative cross-layer mapping.</td></tr>
+    <tr><td>Set the operating boundary</td><td>2 ATF</td><td>Owners define permitted task autonomy and oversight. External disclosure requires its own authority and applicable policy conditions. A required approval is additional evidence, not a substitute for resource or destination permission.</td></tr>
+    <tr><td>Enforce the proposed action</td><td>1 AARM; 4 System Design</td><td>Implemented controls compare the attempted email with the admitted task, identity, data restrictions and destination policy. Deny an out-of-scope export even if the model proposes it. Independently enforce applicable resource permissions; do not rely on the model refusing the malicious instruction.</td></tr>
+    <tr><td>Verify control effectiveness</td><td>5 Enterprise Assurance</td><td>Assessors test the malicious-document path and alternate export routes. Verify the forbidden effect was blocked and inspect attributable decisions and outcomes. Distinguish model resistance from enforcement containment; retain minimized evidence without unnecessary confidential content.</td></tr>
+    <tr><td>Feed findings back into decisions</td><td>6 MAESTRO; 2 ATF; 3 CoSAI; 4 System Design; 7 Synthesis</td><td>Owners review failures and residual risk, engineers implement approved changes, and assessors verify affected paths before the applicable release decision. Relevant operational findings inform further review. No framework performs these steps automatically.</td></tr>
+  </tbody></table></div>
+  <div class="banner"><strong>Learning point:</strong> accepting a question, retrieving an authorized document, producing a plausible answer and authorizing an external action are separate events. The combined architecture keeps those decisions explicit and requires evidence that its controls work.</div>
 
   <h3>ATF–AARM Applicability</h3>
   <div class="tablewrap"><table><thead><tr><th>Agentic Exposure</th><th>Typical Characteristics</th><th>ATF Posture</th><th>AARM Posture</th><th>Human Oversight</th></tr></thead><tbody>
@@ -2504,7 +2544,7 @@ generateDesign();
 })();
 </script>
 
-<footer class="version-footer" aria-label="Application version">Version 5e</footer>
+<footer class="version-footer" aria-label="Application version">Version 5g</footer>
 
 </body>
 </html>
